@@ -1,0 +1,112 @@
+/* Base AG Grid structure */
+.ag-theme-custom {
+  --ag-font-size: 14px;
+  --ag-header-height: 40px;
+  --ag-row-height: 42px;
+
+  --ag-borders: solid 1px #e5e7eb; /* Tailwind gray-200 */
+  --ag-border-color: #e5e7eb;
+
+  --ag-background-color: #ffffff;
+  --ag-foreground-color: #111827; /* gray-900 */
+  --ag-header-background-color: #f3f4f6; /* gray-100 */
+  --ag-header-foreground-color: #1f2937; /* gray-800 */
+
+  --ag-selected-row-background-color: #dbeafe; /* blue-100 */
+  --ag-row-hover-color: #f9fafb; /* gray-50 */
+
+  --ag-cell-horizontal-padding: 12px;
+}
+
+/* Tailwind utilities allowed inside theme */
+.ag-theme-custom .ag-header {
+  @apply bg-gray-200 font-semibold;
+}
+
+.ag-theme-custom .ag-row {
+  @apply hover:bg-gray-100;
+}
+
+.ag-theme-custom .ag-cell {
+  @apply text-sm;
+}
+
+/* Dark mode version */
+.ag-theme-custom-dark {
+  --ag-background-color: #1f2937; /* gray-800 */
+  --ag-foreground-color: #f9fafb; /* gray-50 */
+
+  --ag-header-background-color: #374151; /* gray-700 */
+  --ag-header-foreground-color: #f3f4f6;
+
+  --ag-border-color: #4b5563; /* gray-600 */
+
+  --ag-row-hover-color: #4b5563;
+}
+
+.ag-theme-custom-dark .ag-header {
+  @apply bg-gray-700 text-white;
+}
+
+.ag-theme-custom-dark .ag-row {
+  @apply hover:bg-gray-600;
+}
+
+.ag-theme-custom-dark .ag-cell {
+  @apply text-gray-100;
+}
+
+/* Your overrides */
+.ag-theme-custom-dark .ag-root-wrapper {
+  background-color: #1e293b;
+  color: white;
+}
+
+/* Center header text */
+.ag-center-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* Center cell content */
+.ag-center-cell {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ag-row-alt {
+  background-color: #f7f7f7 !important;
+}
+
+.ag-row:hover {
+  background-color: #e2e2e2 !important;
+}
+
+.ag-row-alt:hover {
+  background-color: #d6d6d6 !important;
+}
+
+/* Normal row */
+.hover-animate-row .ag-cell {
+  transition: transform 0.15s ease, font-size 0.15s ease;
+}
+
+/* On hover: increase size slightly */
+.hover-animate-row:hover .ag-cell {
+  transform: scale(1.03);
+  font-size: 1.03rem;
+}
+
+.hover-animate-row img {
+  transition: transform 0.15s ease;
+}
+
+.hover-animate-row:hover img {
+  transform: scale(1.12); /* little bigger */
+}
+
+
+

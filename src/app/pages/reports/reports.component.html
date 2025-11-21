@@ -1,0 +1,72 @@
+<div class="p-6 space-y-8">
+
+  <!-- PAGE TITLE -->
+  <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200">
+    Reports Dashboard
+  </h2>
+
+  <!-- SUMMARY CARDS -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    @for (card of summaryCards; track card.title) {
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
+        <p class="text-gray-500 dark:text-gray-300 text-sm">{{ card.title }}</p>
+        <p class="text-3xl font-bold mt-2 text-gray-900 dark:text-gray-100">
+          {{ card.value }}
+        </p>
+        <p class="text-sm mt-1"
+           [class.text-green-500]="card.change.startsWith('+')"
+           [class.text-red-500]="card.change.startsWith('-')">
+          {{ card.change }}
+        </p>
+      </div>
+    }
+  </div>
+
+  <!-- CHARTS SECTION (placeholder) -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+    <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-200">
+      Analytics Overview
+    </h3>
+
+    <div class="h-64 flex items-center justify-center text-gray-400 dark:text-gray-500">
+      <span class="text-lg">[ Chart will go here ]</span>
+    </div>
+  </div>
+
+  <!-- REPORT TABLE -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+    <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-200">
+      Recent Reports
+    </h3>
+
+    <table class="min-w-full border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+      <thead class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
+        <tr>
+          <th class="px-4 py-3 text-left">ID</th>
+          <th class="px-4 py-3 text-left">Report Name</th>
+          <th class="px-4 py-3 text-left">Status</th>
+          <th class="px-4 py-3 text-left">Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of reportData; track item.id) {
+          <tr class="border-t border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-900">
+            <td class="px-4 py-3">{{ item.id }}</td>
+            <td class="px-4 py-3">{{ item.name }}</td>
+            <td class="px-4 py-3">
+              <span class="px-2 py-1 rounded text-white text-sm"
+                [class.bg-green-600]="item.status === 'Completed'"
+                [class.bg-yellow-600]="item.status === 'Processing' || item.status === 'Pending'"
+                [class.bg-red-600]="item.status === 'Failed'">
+                {{ item.status }}
+              </span>
+            </td>
+            <td class="px-4 py-3">{{ item.date }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>

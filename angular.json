@@ -63,6 +63,9 @@
               "buildTarget": "aggrid-tailwind-demo:build:development"
             }
           },
+          "options": {
+    "proxyConfig": "proxy.conf.json"
+  },
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
@@ -91,5 +94,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

@@ -1,0 +1,121 @@
+<!-- <div class="text-center">
+      <h1 class="text-4xl font-bold mb-4">Home Page</h1>
+      <p class="text-gray-600 dark:text-gray-300">
+        Welcome to the Angular 17 + Tailwind Routing Demo.
+      </p>
+    </div> -->
+
+
+<div class="min-h-screen bg-indigo-100 dark:bg-gray-900 font-sans p-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Heading -->
+    <h1 class="text-3xl lg:text-4xl font-extrabold text-gray-700 dark:text-gray-200 mb-6 text-center">
+      Best Sellers
+    </h1>
+
+    <!-- Cards grid -->
+    <div class="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+      
+      <!-- Card 1 -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg transform hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+        <figure class="p-4">
+          <img src="https://srv-cdn.onedio.com/store/bf2cbc886120f284ef46fd92a48f5fb58c62e6a50fbdf8fa796d057dd0ddc242.png" alt="iPhone 11 Pro Max" class="w-full h-64 object-contain mx-auto" />
+        </figure>
+        <div class="p-4 bg-gray-700 dark:bg-gray-900 rounded-b-lg text-white flex flex-col">
+          <h5 class="text-2xl font-bold mb-1">iPhone 11 Pro Max</h5>
+          <span class="text-xs text-gray-200 dark:text-gray-300 mb-2">And then there was Pro.</span>
+          <div class="flex items-center">
+            <span class="text-lg font-light">$1099.00</span>
+            <button class="ml-auto w-10 h-10 flex items-center justify-center rounded-full bg-purple-900 hover:bg-white hover:text-purple-900 transition duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg transform hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+        <figure class="p-4">
+          <img src="https://srv-cdn.onedio.com/store/7fd6410ffac110960cb4a60b09878db19ebbdf3c8b6e842918d16f3c61784763.png" alt="iPhone 11" class="w-full h-64 object-contain mx-auto" />
+        </figure>
+        <div class="p-4 bg-gray-700 dark:bg-gray-900 rounded-b-lg text-white flex flex-col">
+          <h5 class="text-2xl font-bold mb-1">iPhone 11</h5>
+          <span class="text-xs text-gray-200 dark:text-gray-300 mb-2">Just the right amount of everything.</span>
+          <div class="flex items-center">
+            <span class="text-lg font-light">$699.00</span>
+            <button class="ml-auto w-10 h-10 flex items-center justify-center rounded-full bg-purple-800 hover:bg-white hover:text-purple-900 transition duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg transform hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+        <figure class="p-4">
+          <img src="https://srv-cdn.onedio.com/store/988bccbdb9ca395f581f98faa9ce3a55123f12bfcef608c838532b813646e557.png" alt="iPhone XR" class="w-full h-64 object-contain mx-auto" />
+        </figure>
+        <div class="p-4 bg-gray-700 dark:bg-gray-900 rounded-b-lg text-white flex flex-col">
+          <h5 class="text-2xl font-bold mb-1">iPhone XR</h5>
+          <span class="text-xs text-gray-200 dark:text-gray-300 mb-2">Brilliant. In every way.</span>
+          <div class="flex items-center">
+            <span class="text-lg font-light">$599.00</span>
+            <button class="ml-auto w-10 h-10 flex items-center justify-center rounded-full bg-gray-900 hover:bg-white hover:text-purple-900 transition duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg transform hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+        <figure class="p-4">
+          <img src="https://srv-cdn.onedio.com/store/cfdd8ebc1b39e215c44c7c9a02bfaa49287f79b806ec5743124d0aea25c2b0c3.png" alt="iPhone SE" class="w-full h-64 object-contain mx-auto" />
+        </figure>
+        <div class="p-4 bg-gray-600 dark:bg-gray-800 rounded-b-lg text-white flex flex-col">
+          <h5 class="text-2xl font-bold mb-1">iPhone SE</h5>
+          <span class="text-xs text-gray-200 dark:text-gray-300 mb-2">Lots to love. Less to spend.</span>
+          <div class="flex items-center">
+            <span class="text-lg font-light">$399.00</span>
+            <button class="ml-auto w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-white hover:text-purple-900 transition duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg transform hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+        <figure class="p-4">
+          <img src="https://srv-cdn.onedio.com/store/4fb8ec7a6a944a0b4e4a8f3cf7a1ff7dcde5f92a8e4f3f9a6d2a4a3b5c5d1e1f.png" alt="iPhone 12" class="w-full h-64 object-contain mx-auto" />
+        </figure>
+        <div class="p-4 bg-purple-700 dark:bg-purple-900 rounded-b-lg text-white flex flex-col">
+          <h5 class="text-2xl font-bold mb-1">iPhone 12</h5>
+          <span class="text-xs text-gray-200 dark:text-gray-300 mb-2">Next-generation speed.</span>
+          <div class="flex items-center">
+            <span class="text-lg font-light">$899.00</span>
+            <button class="ml-auto w-10 h-10 flex items-center justify-center rounded-full bg-purple-900 hover:bg-white hover:text-purple-900 transition duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

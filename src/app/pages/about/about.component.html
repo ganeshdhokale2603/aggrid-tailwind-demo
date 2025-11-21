@@ -1,0 +1,72 @@
+<h2 class="text-3xl font-bold mb-6">Dashboard Overview</h2>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <div class="p-5 bg-white dark:bg-gray-800 shadow rounded-xl flex flex-col gap-2">
+      <h3 class="text-xl font-semibold">Users</h3>
+      <p class="text-3xl font-bold">1,245</p>
+      <span class="text-green-500">▲ +8%</span>
+    </div>
+
+    <div class="p-5 bg-white dark:bg-gray-800 shadow rounded-xl flex flex-col gap-2">
+      <h3 class="text-xl font-semibold">Sales</h3>
+      <p class="text-3xl font-bold">$98,200</p>
+      <span class="text-green-500">▲ +12%</span>
+    </div>
+
+    <div class="p-5 bg-white dark:bg-gray-800 shadow rounded-xl flex flex-col gap-2">
+      <h3 class="text-xl font-semibold">Orders</h3>
+      <p class="text-3xl font-bold">3,874</p>
+      <span class="text-red-500">▼ -3%</span>
+    </div>
+
+    <div class="p-5 bg-white dark:bg-gray-800 shadow rounded-xl flex flex-col gap-2">
+      <h3 class="text-xl font-semibold">Revenue</h3>
+      <p class="text-3xl font-bold">$120k</p>
+      <span class="text-green-500">▲ +5%</span>
+    </div>
+
+  </div>
+
+  <!-- Charts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+      <h3 class="text-xl font-semibold mb-4">Monthly Users</h3>
+      <canvas id="usersChart"></canvas>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+      <h3 class="text-xl font-semibold mb-4">Sales Trend</h3>
+      <canvas id="salesChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="mt-10 bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+    <h3 class="text-xl font-semibold mb-4">Recent Orders</h3>
+    <table class="w-full border-collapse">
+      <thead class="bg-gray-200 dark:bg-gray-700">
+        <tr>
+          <th class="p-3 text-left">Order ID</th>
+          <th class="p-3 text-left">Customer</th>
+          <th class="p-3 text-left">Amount</th>
+          <th class="p-3 text-left">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t dark:border-gray-700">
+          <td class="p-3">#1001</td>
+          <td class="p-3">John Doe</td>
+          <td class="p-3">$250</td>
+          <td class="p-3 text-green-500">Completed</td>
+        </tr>
+        <tr class="border-t dark:border-gray-700">
+          <td class="p-3">#1002</td>
+          <td class="p-3">Sarah Parker</td>
+          <td class="p-3">$520</td>
+          <td class="p-3 text-yellow-400">Pending</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

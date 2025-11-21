@@ -1,0 +1,135 @@
+<div class="p-6 bg-gray-100 dark:bg-gray-900 min-h-screen transition">
+
+  <!-- Search -->
+  <input
+    type="text"
+    class="w-full p-2 mb-6 border rounded border-gray-300 dark:border-gray-600
+           focus:ring-2 focus:ring-blue-400 dark:bg-gray-800 dark:text-white"
+    placeholder="Search user by name..."
+    [(ngModel)]="search"
+  />
+
+  <!-- Spinner -->
+  @if (loading()) {
+    <div class="flex justify-center items-center py-10">
+      <svg
+        class="animate-spin h-10 w-10 text-blue-600 dark:text-blue-300"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+      </svg>
+    </div>
+  }
+
+  <!-- Users Grid -->
+  @if (!loading()) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      @for (user of pagedUsers(); track user.email) {
+        <div
+          (click)="openModal(user)"
+          class="bg-white dark:bg-gray-800 dark:text-white
+                 p-4 rounded-xl shadow hover:shadow-lg
+                 transition duration-300 cursor-pointer">
+
+          <img [src]="user.avatar" class="w-24 h-24 rounded-full mx-auto shadow-md mb-4" />
+
+          <h2 class="text-xl font-semibold text-center">
+            {{ user.firstName }} {{ user.lastName }}
+          </h2>
+
+          <p class="text-gray-500 dark:text-gray-300 text-center mt-1">
+            {{ user.email }}
+          </p>
+
+        </div>
+      }
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-center items-center gap-4 mt-8">
+
+      <button
+        (click)="prevPage()"
+        class="px-4 py-2 bg-gray-200 dark:bg-gray-700 dark:text-white
+               rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600
+               disabled:opacity-40"
+        [disabled]="page() === 1">
+        Prev
+      </button>
+
+      <span class="text-lg font-semibold dark:text-white">
+        Page {{ page() }} / {{ totalPages() }}
+      </span>
+
+      <button
+        (click)="nextPage()"
+        class="px-4 py-2 bg-gray-200 dark:bg-gray-700 dark:text-white
+               rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600
+               disabled:opacity-40"
+        [disabled]="page() === totalPages()">
+        Next
+      </button>
+
+    </div>
+  }
+
+  <!-- MODAL OVERLAY -->
+@if (selectedUser()) {
+  <div
+    class="fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center
+           transition-opacity duration-300"
+    (click)="closeModal()"
+    style="animation: fadeIn 0.3s ease-out"
+  >
+    <!-- MODAL CARD -->
+    <div
+      class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-xl w-11/12 sm:w-96
+             transform transition-all duration-300"
+      (click)="$event.stopPropagation()"
+      style="animation: scaleIn 0.3s ease-out"
+    >
+
+      <button
+        class="absolute top-3 right-3 text-gray-600 hover:text-red-500 text-xl"
+        (click)="closeModal()"
+      >×</button>
+
+      <img
+        [src]="selectedUser()?.avatar"
+        class="w-28 h-28 rounded-full mx-auto shadow mb-4"
+      />
+
+      <h2 class="text-xl font-semibold text-center dark:text-white">
+        Name: {{ selectedUser()?.firstName }} {{ selectedUser()?.lastName }}
+      </h2>
+
+      <p class="text-center text-gray-500 dark:text-gray-300 mt-1">
+        Email: {{ selectedUser()?.email }}
+      </p>
+
+      <p class="text-center text-gray-500 dark:text-gray-300 mt-1">
+        City: {{ selectedUser()?.city }}
+      </p>
+
+      <p class="text-center text-gray-500 dark:text-gray-300 mt-1">
+        State: {{ selectedUser()?.state }}
+      </p>
+
+      <p class="text-center text-gray-500 dark:text-gray-300 mt-1">
+        Country: {{ selectedUser()?.country }}
+      </p>
+
+      <p class="text-center text-gray-500 dark:text-gray-300 mt-1">
+        Postal Code: {{ selectedUser()?.postcode }}
+      </p>
+
+    </div>
+  </div>
+}
+
+
+</div>

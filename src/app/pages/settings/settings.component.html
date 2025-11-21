@@ -1,0 +1,132 @@
+<div class="p-6 space-y-10">
+
+  <!-- PAGE HEADER -->
+  <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-200">
+    Settings
+  </h1>
+
+  <!-- PROFILE SETTINGS -->
+  <section class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow space-y-4">
+    <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200">
+      Profile Information
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- NAME -->
+      <div>
+        <label class="block text-sm text-gray-500 dark:text-gray-400">Full Name</label>
+        <input type="text"
+               class="mt-1 w-full p-2 rounded border dark:bg-gray-700 dark:text-gray-200"
+               [(ngModel)]="user.name">
+      </div>
+
+      <!-- EMAIL -->
+      <div>
+        <label class="block text-sm text-gray-500 dark:text-gray-400">Email Address</label>
+        <input type="email"
+               class="mt-1 w-full p-2 rounded border dark:bg-gray-700 dark:text-gray-200"
+               [(ngModel)]="user.email">
+      </div>
+    </div>
+
+    <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 mt-4">
+      Save Changes
+    </button>
+  </section>
+
+  <!-- ACCOUNT SETTINGS -->
+  <section class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow space-y-4">
+    <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200">
+      Account Settings
+    </h2>
+
+    <div class="space-y-4">
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600 dark:text-gray-300">Two-Factor Authentication</span>
+        <button class="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded hover:bg-gray-300 dark:hover:bg-gray-600">
+          Enable
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600 dark:text-gray-300">Change Password</span>
+        <button class="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded hover:bg-gray-300 dark:hover:bg-gray-600">
+          Update
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTIFICATION SETTINGS -->
+  <section class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow space-y-4">
+    <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200">
+      Notification Preferences
+    </h2>
+
+    <div class="space-y-5">
+
+      <!-- EMAIL SWITCH -->
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600 dark:text-gray-300">Email Notifications</span>
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="checkbox" class="sr-only" [(ngModel)]="notifications.email">
+          <div class="w-12 h-6 bg-gray-300 rounded-full p-1 flex items-center"
+               [class.bg-green-500]="notifications.email">
+            <div class="h-5 w-5 bg-white rounded-full shadow transition-transform"
+                 [class.translate-x-6]="notifications.email">
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <!-- SMS SWITCH -->
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600 dark:text-gray-300">SMS Alerts</span>
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="checkbox" class="sr-only" [(ngModel)]="notifications.sms">
+          <div class="w-12 h-6 bg-gray-300 rounded-full p-1 flex items-center"
+               [class.bg-green-500]="notifications.sms">
+            <div class="h-5 w-5 bg-white rounded-full shadow transition-transform"
+                 [class.translate-x-6]="notifications.sms">
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <!-- MARKETING -->
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600 dark:text-gray-300">Marketing Emails</span>
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="checkbox" class="sr-only" [(ngModel)]="notifications.marketing">
+          <div class="w-12 h-6 bg-gray-300 rounded-full p-1 flex items-center"
+               [class.bg-green-500]="notifications.marketing">
+            <div class="h-5 w-5 bg-white rounded-full shadow transition-transform"
+                 [class.translate-x-6]="notifications.marketing">
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <!-- SYSTEM ALERTS -->
+      <div class="flex justify-between items-center">
+        <span class="text-gray-600 dark:text-gray-300">System Alerts</span>
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="checkbox" class="sr-only" [(ngModel)]="notifications.systemAlerts">
+          <div class="w-12 h-6 bg-gray-300 rounded-full p-1 flex items-center"
+               [class.bg-green-500]="notifications.systemAlerts">
+            <div class="h-5 w-5 bg-white rounded-full shadow transition-transform"
+                 [class.translate-x-6]="notifications.systemAlerts">
+            </div>
+          </div>
+        </label>
+      </div>
+
+    </div>
+
+    <button class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 mt-4">
+      Save Notification Settings
+    </button>
+  </section>
+
+</div>

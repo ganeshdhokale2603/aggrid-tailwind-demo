@@ -1,0 +1,22 @@
+<div class="flex justify-center items-center h-screen bg-gray-100">
+  <div class="bg-white p-8 rounded shadow w-80">
+    <h2 class="text-2xl font-bold mb-4">Login</h2>
+
+    <label class="block mb-2 font-medium">Select Role</label>
+    <select
+      [(ngModel)]="role"
+      class="w-full p-2 border rounded mb-4"
+    >
+      <option value="">Choose role</option>
+      <option value="admin">Admin</option>
+      <option value="user">User</option>
+    </select>
+
+    <button
+      (click)="login()"
+      class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+    >
+      Login
+    </button>
+  </div>
+</div>
